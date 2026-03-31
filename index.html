@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SOLO FOOTBALL</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="hit-flash" id="hitFlash"></div>
+
+<header class="app-header">
+  <div class="header-logo">
+    <span class="logo-icon">⚽</span>
+    <span class="logo-text">SOLO<em>FOOTBALL</em></span>
+  </div>
+  <div class="header-streak" id="headerStreak"></div>
+</header>
+
+<nav class="tabs" id="mainTabs">
+  <div class="tab active" data-page="levels">Уровни</div>
+  <div class="tab" data-page="drills">Дрили</div>
+  <div class="tab" data-page="counter">Счётчик</div>
+  <div class="tab" data-page="training">Тренировка</div>
+  <div class="tab" data-page="match">Матч</div>
+  <div class="tab" data-page="stats">Стата</div>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     PAGE: LEVELS
+═══════════════════════════════════════════ -->
+<div class="page active" id="page-levels">
+  <div class="section-label">Раунд / Дистанция</div>
+  <div class="round-strip" id="roundStrip"></div>
+  <div class="section-label">Основные уровни</div>
+  <div id="levels-container"></div>
+  <div class="section-label" style="margin-top:24px">Доп. модули</div>
+  <div id="bonus-container"></div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE: DRILLS
+═══════════════════════════════════════════ -->
+<div class="page" id="page-drills">
+  <div class="section-label">Техника без ворот</div>
+  <div id="drills-container"></div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE: COUNTER
+═══════════════════════════════════════════ -->
+<div class="page" id="page-counter">
+  <div class="section-label">Уровень</div>
+  <div class="counter-selector" id="counter-selector"></div>
+
+  <div class="counter-card">
+    <div class="counter-row">
+      <div class="counter-box">
+        <div class="counter-label">Ударов</div>
+        <div class="counter-value" id="cnt-shots">0</div>
+      </div>
+      <div class="counter-box">
+        <div class="counter-label">Попаданий</div>
+        <div class="counter-value accent" id="cnt-hits">0</div>
+      </div>
+      <div class="counter-box">
+        <div class="counter-label">Точность</div>
+        <div class="counter-value warn" id="cnt-pct">0%</div>
+      </div>
+    </div>
+    <div class="acc-bar-wrap"><div class="acc-bar" id="acc-bar"></div></div>
+    <div class="btn-row">
+      <button class="btn btn-hit" onclick="registerHit()">✓ ПОПАЛ</button>
+      <button class="btn btn-miss" onclick="registerMiss()">✗ МИМО</button>
+      <button class="btn btn-undo" onclick="undoCounter()">↩</button>
+    </div>
+    <div class="counter-info" id="target-info"></div>
+    <button class="btn-ghost red" onclick="resetCounter()">Сбросить сессию</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE: TRAINING LOG
+═══════════════════════════════════════════ -->
+<div class="page" id="page-training">
+  <div class="section-label">Запись тренировки</div>
+  <div class="form-card" id="training-form">
+    <div class="form-row">
+      <div class="form-group">
+        <div class="form-label">Дата</div>
+        <input type="date" class="form-input" id="tr-date">
+      </div>
+      <div class="form-group">
+        <div class="form-label">Тип</div>
+        <select class="form-input" id="tr-type">
+          <option>Соло</option>
+          <option>Командная</option>
+          <option>Тактическая</option>
+          <option>ОФП</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row four">
+      <div class="form-group">
+        <div class="form-label">Голы</div>
+        <input type="number" class="form-input" id="tr-goals" placeholder="0" min="0">
+      </div>
+      <div class="form-group">
+        <div class="form-label">Ассисты</div>
+        <input type="number" class="form-input" id="tr-assists" placeholder="0" min="0">
+      </div>
+      <div class="form-group">
+        <div class="form-label">Пасы</div>
+        <input type="number" class="form-input" id="tr-passes" placeholder="0" min="0">
+      </div>
+      <div class="form-group">
+        <div class="form-label">Точн. пасы</div>
+        <input type="number" class="form-input" id="tr-acc-passes" placeholder="0" min="0">
+      </div>
+    </div>
+    <div class="form-row four">
+      <div class="form-group">
+        <div class="form-label">Касания</div>
+        <input type="number" class="form-input" id="tr-touches" placeholder="0" min="0">
+      </div>
+      <div class="form-group">
+        <div class="form-label">Ошибки</div>
+        <input type="number" class="form-input" id="tr-errors" placeholder="0" min="0">
+      </div>
+      <div class="form-group" style="flex:2">
+        <div class="form-label">Оценка (0–10)</div>
+        <input type="number" class="form-input" id="tr-rating" placeholder="7.5" min="0" max="10" step="0.1">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <div class="form-label">Заметки</div>
+        <input type="text" class="form-input" id="tr-notes" placeholder="Что работало / что нет...">
+      </div>
+    </div>
+    <button class="btn-save" onclick="saveTraining()">СОХРАНИТЬ ТРЕНИРОВКУ</button>
+  </div>
+
+  <div class="section-label">История тренировок</div>
+  <div id="training-list"></div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE: MATCH LOG
+═══════════════════════════════════════════ -->
+<div class="page" id="page-match">
+  <div class="section-label">Запись матча</div>
+  <div class="form-card">
+    <div class="form-row">
+      <div class="form-group">
+        <div class="form-label">Дата</div>
+        <input type="date" class="form-input" id="m-date">
+      </div>
+      <div class="form-group">
+        <div class="form-label">Соперник</div>
+        <input type="text" class="form-input" id="m-opponent" placeholder="Название команды">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <div class="form-label">Тип матча</div>
+        <select class="form-input" id="m-type">
+          <option>Товарищеский</option>
+          <option>Официальный</option>
+          <option>Кубковый</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <div class="form-label">Результат</div>
+        <select class="form-input" id="m-result">
+          <option>Победа</option>
+          <option>Ничья</option>
+          <option>Поражение</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row four">
+      <div class="form-group">
+        <div class="form-label">Голы</div>
+        <input type="number" class="form-input" id="m-goals" placeholder="0" min="0">
+      </div>
+      <div class="form-group">
+        <div class="form-label">Ассисты</div>
+        <input type="number" class="form-input" id="m-assists" placeholder="0" min="0">
+      </div>
+      <div class="form-group">
+        <div class="form-label">Пасы</div>
+        <input type="number" class="form-input" id="m-passes" placeholder="0" min="0">
+      </div>
+      <div class="form-group">
+        <div class="form-label">Точн. пасы</div>
+        <input type="number" class="form-input" id="m-acc-passes" placeholder="0" min="0">
+      </div>
+    </div>
+    <div class="form-row four">
+      <div class="form-group">
+        <div class="form-label">Касания</div>
+        <input type="number" class="form-input" id="m-touches" placeholder="0" min="0">
+      </div>
+      <div class="form-group">
+        <div class="form-label">Ошибки</div>
+        <input type="number" class="form-input" id="m-errors" placeholder="0" min="0">
+      </div>
+      <div class="form-group">
+        <div class="form-label">Жёлтые 🟨</div>
+        <input type="number" class="form-input" id="m-yellow" placeholder="0" min="0" max="2">
+      </div>
+      <div class="form-group">
+        <div class="form-label">Красные 🟥</div>
+        <input type="number" class="form-input" id="m-red" placeholder="0" min="0" max="1">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <div class="form-label">Оценка (0–10)</div>
+        <input type="number" class="form-input" id="m-rating" placeholder="7.5" min="0" max="10" step="0.1">
+      </div>
+      <div class="form-group" style="flex:2">
+        <div class="form-label">Заметки</div>
+        <input type="text" class="form-input" id="m-notes" placeholder="Что получилось / что нет...">
+      </div>
+    </div>
+    <button class="btn-save" onclick="saveMatch()">СОХРАНИТЬ МАТЧ</button>
+  </div>
+
+  <div class="section-label">История матчей</div>
+  <div id="match-list"></div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE: STATS
+═══════════════════════════════════════════ -->
+<div class="page" id="page-stats">
+  <div id="stats-content"></div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/state.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/drills.js"></script>
+<script src="js/counter.js"></script>
+<script src="js/training.js"></script>
+<script src="js/match.js"></script>
+<script src="js/stats.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
